@@ -3,539 +3,339 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mohammed Al-Musabeh | Engineering Student Portfolio</title>
-
+<meta name="description" content="Modern Topics Portfolio by Mohammed Al-Musabeh — exploring technology, digital nomadism, animal behavior, nutrition, and natural hazards.">
+<meta name="theme-color" content="#121212">
+<title>Modern Topics Portfolio | Mohammed Al-Musabeh</title>
 <style>
-
-:root{
-    --bg:#121212;
-    --card:#181818;
-    --text:#ffffff;
-    --accent:#FFD400;
-    --muted:#d9d9d9;
+:root {
+  color-scheme: dark;
+  --bg:#121212; --card:#1b1b1b; --text:#fff; --muted:#d0d0d0;
+  --accent:#ffd400; --line:#343434; --shadow:0 18px 50px rgba(0,0,0,.22);
 }
-
-.light-mode{
-    --bg:#ffffff;
-    --card:#f5f5f5;
-    --text:#111111;
-    --accent:#FFD400;
-    --muted:#333333;
+body.light-mode {
+  color-scheme: light;
+  --bg:#f4f4f1; --card:#fff; --text:#171717; --muted:#454545;
+  --accent:#d5ae00; --line:#dedede; --shadow:0 18px 50px rgba(0,0,0,.08);
 }
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:100px; }
+body {
+  background:var(--bg); color:var(--text);
+  font-family:Arial,Helvetica,sans-serif; line-height:1.75;
+  transition:background .3s,color .3s;
 }
-
-html{
-    scroll-behavior:smooth;
+a { color:var(--accent); }
+a:focus-visible, button:focus-visible {
+  outline:3px solid var(--accent); outline-offset:4px;
 }
-
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial, Helvetica, sans-serif;
-    line-height:1.8;
-    transition:0.4s;
+.progress-track {
+  position:fixed; inset:0 0 auto; height:4px; z-index:300;
+  background:transparent;
 }
-
-header{
-    padding:70px 60px;
-    border-left:8px solid var(--accent);
+#progressBar { width:0; height:100%; background:var(--accent); }
+header {
+  padding:76px clamp(22px,7vw,100px) 64px;
+  border-left:8px solid var(--accent);
+  background:linear-gradient(110deg,var(--card),var(--bg));
 }
-
-header h1{
-    font-size:72px;
-    font-weight:900;
-    color:var(--accent);
-    text-transform:uppercase;
-    letter-spacing:3px;
+.eyebrow {
+  color:var(--accent); font-size:.85rem; font-weight:800;
+  letter-spacing:3px; text-transform:uppercase;
 }
-
-header p{
-    color:var(--accent);
-    font-size:18px;
-    font-weight:bold;
+header h1 {
+  color:var(--accent); font-size:clamp(2.5rem,7vw,5.2rem);
+  line-height:1.02; font-weight:900; letter-spacing:2px;
+  text-transform:uppercase; max-width:1000px; margin:12px 0 18px;
 }
-
-nav{
-    background:var(--card);
-    border-top:3px solid var(--accent);
-    border-bottom:3px solid var(--accent);
-    padding:20px;
-    text-align:center;
-    position:sticky;
-    top:0;
-    z-index:100;
-}
-
-nav a{
-    color:var(--text);
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
-}
-
-nav a:hover{
-    color:var(--accent);
-}
-
-#themeToggle{
-    background:var(--accent);
-    color:black;
-    border:none;
-    padding:10px 15px;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-section{
-    max-width:1200px;
-    margin:60px auto;
-    padding:40px;
-    background:var(--card);
-    border-left:6px solid var(--accent);
-    border-radius:12px;
-}
-
-.topic{
-    display:flex;
-    gap:40px;
-    align-items:flex-start;
-}
-
-.topic img{
-    width:420px;
-    height:520px;
-    object-fit:cover;
-    min-width:420px;
-    border:8px solid var(--accent);
-    padding:8px;
-    background:black;
-    transition:.4s;
-}
-
-.topic img:hover{
-    transform:scale(1.03);
-}
-
-.topic-content{
-    flex:1;
-}
-
-h2{
-    display:inline-block;
-    background:var(--accent);
-    color:black;
-    padding:4px 10px;
-    font-size:16px;
-    font-weight:900;
-    margin-bottom:15px;
-}
-
-h3{
-    font-size:64px;
-    line-height:.95;
-    margin-bottom:30px;
-    text-transform:uppercase;
-}
-
-p{
-    font-size:21px;
-    color:var(--muted);
-    margin-bottom:20px;
-}
-
-footer{
-    text-align:center;
-    padding:30px;
-    background:var(--card);
-    border-top:3px solid var(--accent);
-}
-
-@media(max-width:900px){
+header p { color:var(--muted); font-size:1.05rem; }
 nav {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    justify-content: center;
-
-    gap: 12px;
-
+  position:sticky; top:0; z-index:200;
+  display:flex; align-items:center; justify-content:center;
+  flex-wrap:wrap; gap:10px 20px; padding:15px 22px;
+  background:var(--card); border-block:2px solid var(--accent);
+  box-shadow:0 8px 25px rgba(0,0,0,.12);
 }
-
+.nav-links { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px 20px; }
 nav a {
-
-    margin: 5px;
-
+  color:var(--text); text-decoration:none; font-size:.92rem; font-weight:700;
+  transition:color .2s;
 }
-    
-header h1{
-    font-size:40px;
+nav a:hover, nav a:focus-visible { color:var(--accent); }
+.nav-actions { display:flex; align-items:center; gap:10px; }
+.control-btn {
+  border:0; border-radius:8px; padding:10px 14px;
+  background:var(--accent); color:#111; cursor:pointer;
+  font-weight:800; font-size:.9rem;
 }
-
-.topic{
-    flex-direction:column;
+.menu-btn { display:none; }
+main { padding:1px 18px 40px; }
+section {
+  max-width:1200px; margin:58px auto; padding:clamp(22px,4vw,46px);
+  background:var(--card); border:1px solid var(--line);
+  border-left:6px solid var(--accent); border-radius:14px;
+  box-shadow:var(--shadow);
 }
-
-.topic img{
-    width:100%;
-    min-width:100%;
-    height:auto;
+.topic { display:grid; grid-template-columns:minmax(280px, .9fr) minmax(0,1.1fr); gap:clamp(25px,4vw,48px); align-items:start; }
+.topic img {
+  display:block; width:100%; aspect-ratio:4/5; object-fit:cover;
+  border:6px solid var(--accent); padding:7px; background:#080808;
+  border-radius:5px; transition:transform .35s;
 }
-
-h3{
-    font-size:40px;
+.topic img:hover { transform:scale(1.015); }
+.topic-content { min-width:0; }
+.section-label {
+  display:inline-block; background:var(--accent); color:#111;
+  padding:4px 11px; margin-bottom:18px; border-radius:3px;
+  font-size:.78rem; font-weight:900; letter-spacing:1px;
 }
-
-p{
-    font-size:18px;
+h2 { font-size:clamp(2.3rem,5vw,4.4rem); line-height:1; text-transform:uppercase; margin-bottom:25px; letter-spacing:-1px; }
+h3 { color:var(--accent); font-size:1.2rem; margin:24px 0 8px; }
+p { color:var(--muted); font-size:1.05rem; margin:0 0 18px; }
+.topic-content p:last-child { margin-bottom:0; }
+.callout {
+  margin-top:22px; padding:16px 18px; border-left:4px solid var(--accent);
+  background:var(--bg); border-radius:0 8px 8px 0;
 }
-
+.callout strong { color:var(--text); }
+.references-list { padding-left:22px; }
+.references-list li { color:var(--muted); margin:0 0 18px; padding-left:5px; }
+.references-list a { font-weight:700; text-decoration-thickness:1px; text-underline-offset:3px; }
+.reference-note { font-size:.92rem; }
+footer {
+  text-align:center; padding:34px 20px; background:var(--card);
+  border-top:3px solid var(--accent);
 }
-
+footer p { margin:6px 0 0; font-size:.95rem; }
+#backToTop {
+  position:fixed; right:22px; bottom:22px; z-index:150;
+  width:48px; height:48px; border:0; border-radius:50%;
+  background:var(--accent); color:#111; font-size:1.3rem;
+  font-weight:900; cursor:pointer; box-shadow:var(--shadow);
+  opacity:0; visibility:hidden; transform:translateY(10px);
+  transition:.25s;
+}
+#backToTop.visible { opacity:1; visibility:visible; transform:translateY(0); }
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .65s ease,transform .65s ease; }
+.reveal.is-visible { opacity:1; transform:translateY(0); }
+@media (max-width:850px) {
+  header { padding:55px 25px; }
+  nav { justify-content:space-between; }
+  .menu-btn { display:inline-flex; }
+  .nav-links {
+    display:none; flex-basis:100%; flex-direction:column; align-items:stretch;
+    padding:10px 0 4px; gap:0;
+  }
+  .nav-links.open { display:flex; }
+  .nav-links a { padding:10px 8px; border-bottom:1px solid var(--line); }
+  .topic { grid-template-columns:1fr; }
+  .topic img { max-width:560px; aspect-ratio:16/10; }
+  section { margin:32px auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
+  .reveal { opacity:1; transform:none; }
+}
 </style>
 </head>
-
 <body>
+<div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
 
 <header>
-<h1>Modern Topics Portfolio</h1>
-<p>ENGINEERING STUDENT • FUTURE • AI • INNOVATION</p>
+  <div class="eyebrow">Learning • Discovery • Innovation</div>
+  <h1>Modern Topics Portfolio</h1>
+  <p>CIVIL ENGINEERING STUDENT &nbsp;•&nbsp; FUTURE &nbsp;•&nbsp; AI &nbsp;•&nbsp; INNOVATION</p>
 </header>
 
-<nav>
-<a href="#about">About Me</a>
-<a href="#technology">Technology</a>
-<a href="#nomad">Digital Nomad</a>
-<a href="#animals">Animal Behavior</a>
-<a href="#meat">Eat Less Meat</a>
-<a href="#hazards">Natural Hazards</a>
-<a href="#references">References</a>
-    
-<button id="themeToggle">☀️ Light Mode</button>
+<nav aria-label="Main navigation">
+  <button class="control-btn menu-btn" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About Me</a>
+    <a href="#technology">Technology</a>
+    <a href="#nomad">Digital Nomad</a>
+    <a href="#animals">Animal Behavior</a>
+    <a href="#meat">Nutrition</a>
+    <a href="#hazards">Natural Hazards</a>
+    <a href="#references">References</a>
+  </div>
+  <div class="nav-actions">
+    <button class="control-btn" id="themeToggle" type="button" aria-label="Switch color theme">☀️ Light Mode</button>
+  </div>
 </nav>
-<!-- ABOUT -->
 
-<section id="about">
-
-<div class="topic">
-
-<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
-alt="Engineering Student">
-
-<div class="topic-content">
-
-<h2>ABOUT MYSELF</h2>
-
-<h3>
-ENGINEERING<br>
-STUDENT
-</h3>
-
-<p>
-My name is Mohammed Ali Hussain Ibrahim Al-Musabeh. I am a university student pursuing a degree in engineering and constantly working to improve my knowledge and skills. I believe that education is an important step toward achieving success and personal growth.
-</p>
-
-<p>
-I chose engineering because it plays a major role in solving problems, developing technology, and improving people's lives. My goal is to become a successful engineer who contributes to innovative projects that benefit society and support future development.
-</p>
-
-<p>
-In my free time, I enjoy learning about technology, exploring new ideas, and playing video games. I strongly believe that determination, hard work, and continuous learning are the keys to achieving ambitions and overcoming challenges.
-</p>
-
-</div>
-
-</div>
-
+<main>
+<section id="about" class="reveal">
+  <div class="topic">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Modern workspace representing learning and engineering" loading="lazy" decoding="async">
+    <div class="topic-content">
+      <span class="section-label">ABOUT MYSELF</span>
+      <h2>Engineering Student</h2>
+      <p>My name is Mohammed Ali Hussain Ibrahim Al-Musabeh. I am a university student pursuing a degree in civil engineering and constantly working to improve my knowledge and skills. I believe that education is an important step toward achieving success and personal growth.</p>
+      <p>I chose engineering because it plays a major role in solving problems, developing technology, and improving people's lives. My goal is to become a successful engineer who contributes to innovative projects that benefit society and support future development.</p>
+      <p>In my free time, I enjoy learning about technology, exploring new ideas, and playing video games. I strongly believe that determination, hard work, and continuous learning are the keys to achieving ambitions and overcoming challenges.</p>
+    </div>
+  </div>
 </section>
 
-<!-- TECHNOLOGY -->
-
-<section id="technology">
-
-<div class="topic">
-
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUl7kZJ9pBqRzJ6oXWeqGqVHL2MI9471Q71NfIyM-0-A&s=10"
-alt="Technology">
-
-<div class="topic-content">
-
-<h2>MODERN TECHNOLOGY</h2>
-
-<h3>
-FUTURE<br>
-AI &<br>
-INNOVATION
-</h3>
-
-<p>
-Modern technology has transformed the way people live, work, and communicate. From smartphones and cloud computing to artificial intelligence, technology has become an essential part of everyday life around the world.
-</p>
-
-<p>
-Technology helps individuals access information more quickly and allows businesses to improve efficiency and productivity. It also supports innovation in fields such as healthcare, education, transportation, and engineering.
-</p>
-
-<p>
-Despite challenges such as privacy concerns and digital dependence, technology continues to create opportunities for growth and development. When used responsibly, it can help build a smarter and more connected future.
-</p>
-
-</div>
-
-</div>
-
+<section id="technology" class="reveal">
+  <div class="topic">
+    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Artificial intelligence concept displayed on a digital interface" loading="lazy" decoding="async">
+    <div class="topic-content">
+      <span class="section-label">MODERN TECHNOLOGY</span>
+      <h2>Future, AI &amp; Innovation</h2>
+      <p>Modern technology has transformed the way people live, work, and communicate. From smartphones and cloud computing to artificial intelligence, technology has become an essential part of everyday life around the world.</p>
+      <p>Technology helps individuals access information more quickly and allows businesses to improve efficiency and productivity. It also supports innovation in fields such as healthcare, education, transportation, and engineering.</p>
+      <p>In civil engineering, digital tools can support design, construction planning, structural analysis, and infrastructure management. For example, Building Information Modeling (BIM) helps project teams coordinate information about a building throughout its life cycle.</p>
+      <p>Despite challenges such as privacy concerns and digital dependence, technology continues to create opportunities for growth and development. When used responsibly, it can help build a smarter and more connected future.</p>
+    </div>
+  </div>
 </section>
 
-<!-- DIGITAL NOMAD -->
-
-<section id="nomad">
-
-<div class="topic">
-
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrJe3gPzYS-xjYzuH2TrrLZWC81Go7vjUtj0PEnPAZuA&s=10"
-alt="Digital Nomad">
-
-<div class="topic-content">
-
-<h2>DIGITAL NOMAD</h2>
-
-<h3>
-LIFESTYLE<br>
-AND<br>
-FREEDOM
-</h3>
-
-<p>
-The digital nomad lifestyle has become increasingly popular due to advances in communication technology and remote work opportunities. It allows professionals to work from different locations while staying connected online.
-</p>
-
-<p>
-Digital nomads enjoy flexibility and the chance to experience different cultures and environments. This lifestyle encourages adaptability, independence, and continuous learning through exposure to new experiences and perspectives.
-</p>
-
-<p>
-However, maintaining this lifestyle requires discipline, effective time management, and reliable internet access. It represents a modern way of balancing professional responsibilities with personal freedom and exploration.
-</p>
-
-</div>
-
-</div>
-
+<section id="nomad" class="reveal">
+  <div class="topic">
+    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="People collaborating remotely in a modern workspace" loading="lazy" decoding="async">
+    <div class="topic-content">
+      <span class="section-label">DIGITAL NOMAD</span>
+      <h2>Lifestyle and Freedom</h2>
+      <p>The digital nomad lifestyle has become increasingly popular due to advances in communication technology and remote work opportunities. It allows some professionals to work from different locations while staying connected online.</p>
+      <p>Digital nomads may enjoy flexibility and the chance to experience different cultures and environments. This lifestyle can encourage adaptability, independence, and continuous learning through exposure to new experiences and perspectives.</p>
+      <p>However, maintaining this lifestyle requires discipline, effective time management, reliable internet access, and attention to time-zone differences. It can also make it harder to separate work from personal life.</p>
+      <p>It represents one modern way of organizing professional responsibilities, but it is not suitable for every job or every person.</p>
+    </div>
+  </div>
 </section>
 
-<!-- DOLPHINS -->
-
-<section id="animals">
-
-<div class="topic">
-
-<img src="https://sm.pcmag.com/t/pcmag_mear/news/g/googles-ai/googles-ai-is-learning-to-talk-to-dolphins-for-interspecies_r3a4.1920.jpg"
-alt="Dolphin">
-
-<div class="topic-content">
-
-<h2>ANIMAL BEHAVIOR</h2>
-
-<h3>
-DOLPHINS SHARE<br>
-REMARKABLE<br>
-TRAITS WITH<br>
-HUMAN BEINGS
-</h3>
-
-<p>
-Dolphins are among the most intelligent animals in the world and display several characteristics that are similar to those of humans. They live in highly social groups and cooperate with one another when searching for food and protecting group members.
-</p>
-
-<p>
-Dolphins communicate using a variety of sounds, whistles, and body movements, allowing them to exchange information and maintain strong social bonds. Like humans, they demonstrate intelligence, learning abilities, and the capacity to build strong social relationships.
-</p>
-
-<p>
-However, dolphins and humans differ in many ways. dolphins can use mirrors to inspect their own bodies, although the interpretation of this behavior remains debated., a trait associated with self-awareness. Unlike humans, dolphins live entirely in aquatic environments and communicate mainly through whistles and body movements rather than spoken and written language. While both species are intelligent, humans have developed advanced technology, science, and complex societies.
-</p>
-
-</div>
-
-</div>
-
-</section>
-<!-- EAT LESS MEAT -->
-
-<section id="meat">
-
-<div class="topic">
-
-<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
-alt="Healthy Food">
-
-<div class="topic-content">
-
-<h2>NUTRITION</h2>
-
-<h3>
-IS IT BETTER<br>
-TO EAT LESS<br>
-MEAT?
-</h3>
-
-<p>
-Reducing meat consumption has become an important topic in discussions about health and sustainability. Many people choose to include more plant-based foods in their diets as part of a balanced lifestyle.
-</p>
-
-<p>
-Eating less meat may offer several benefits, including improved health and reduced environmental impact. Fruits, vegetables, grains, and legumes can provide many essential nutrients when combined appropriately.
-</p>
-
-<p>
-Although meat remains an important source of protein and minerals, moderation is often recommended. A balanced diet that includes a variety of nutritious foods can support long-term health and well-being.
-</p>
-
-</div>
-
-</div>
-
+<section id="animals" class="reveal">
+  <div class="topic">
+    <img src="https://images.unsplash.com/photo-1607153333879-c174d265f1d2?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Dolphin swimming underwater" loading="lazy" decoding="async">
+    <div class="topic-content">
+      <span class="section-label">ANIMAL BEHAVIOR</span>
+      <h2>Dolphins Share Remarkable Traits</h2>
+      <p>Dolphins are highly social marine mammals. Many species live in social groups and cooperate in activities such as finding food, caring for young, and responding to threats.</p>
+      <p>They communicate using clicks, whistles, and body movements. Bottlenose dolphins can develop distinctive signature whistles, which researchers have compared to individual identifying calls.</p>
+      <p>Some scientific studies suggest that bottlenose dolphins can use mirrors to inspect parts of their own bodies. Researchers study this behavior as evidence relevant to self-recognition, although interpreting mirror-test results remains a subject of scientific discussion.</p>
+      <p>Dolphins and humans are different species with different environments and communication systems. Studying dolphins helps scientists better understand animal intelligence, social learning, and communication.</p>
+      <div class="callout"><strong>Did you know?</strong><p class="reference-note">A dolphin's signature whistle can help identify an individual, making dolphin communication a fascinating subject of research.</p></div>
+    </div>
+  </div>
 </section>
 
-<!-- NATURAL HAZARDS -->
-
-<section id="hazards">
-
-<div class="topic">
-
-<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"
-alt="Natural Hazards">
-
-<div class="topic-content">
-
-<h2>NATURAL HAZARDS</h2>
-
-<h3>
-UNDERSTANDING<br>
-NATURAL<br>
-DISASTERS
-</h3>
-
-<p>
-Natural hazards are environmental events that can cause damage to people, property, and ecosystems. Common examples include earthquakes, floods, hurricanes, volcanic eruptions, and landslides.
-</p>
-
-<p>
-These disasters can have significant social and economic impacts on communities. In many cases, preparedness and early warning systems help reduce the risks associated with natural hazards.
-</p>
-
-<p>
-Scientists use advanced technology to study natural events and improve prediction methods. Understanding natural hazards enables societies to protect lives, reduce damage, and respond more effectively during emergencies.
-</p>
-
-</div>
-
-</div>
-
+<section id="meat" class="reveal">
+  <div class="topic">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="A colorful balanced meal with vegetables and plant-based foods" loading="lazy" decoding="async">
+    <div class="topic-content">
+      <span class="section-label">NUTRITION</span>
+      <h2>Is It Better to Eat Less Meat?</h2>
+      <p>Reducing meat consumption is an important topic in discussions about health and sustainability. Many people choose to include more plant-based foods in their diets as part of a balanced eating pattern.</p>
+      <p>Beans, lentils, nuts, whole grains, fruits, and vegetables provide useful nutrients and dietary fiber. A varied diet can help people meet their nutritional needs.</p>
+      <p>Meat can provide protein, iron, zinc, and vitamin B12. However, health guidance distinguishes between different types of meat. The World Health Organization's cancer agency has classified processed meat as carcinogenic to humans and red meat as probably carcinogenic to humans, based on the evidence it reviewed.</p>
+      <p>People's nutritional needs differ. A balanced diet should consider food variety, portion sizes, and suitable sources of essential nutrients rather than relying on one food group alone.</p>
+    </div>
+  </div>
 </section>
-<!-- REFERENCES -->
 
-<section id="references">
-
-<div class="topic-content">
-
-<h2>REFERENCES</h2>
-
-<h3>
-SOURCES<br>
-AND<br>
-REFERENCES
-</h3>
-
-<p>
-1. National Geographic. "Bottlenose Dolphin". Available at:
-<a href="https://www.nationalgeographic.com/animals/mammals/facts/common-bottlenose-dolphin" target="_blank" rel="noopener noreferrer">
-www.nationalgeographic.com
-</a>
-</p>
-
-<p>
-2. National Geographic. "Dolphin Facts". Available at:
-<a href="https://www.nationalgeographic.com/animals/mammals/facts/dolphins" target="_blank" rel="noopener noreferrer">
-www.nationalgeographic.com
-</a>
-</p>
-
-<p>
-3. IBM. "What Is Artificial Intelligence (AI)?". Available at:
-<a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener noreferrer">
-www.ibm.com
-</a>
-</p>
-
-<p>
-4. Merriam-Webster Dictionary. "Digital Nomad". Available at:
-<a href="https://www.merriam-webster.com/dictionary/Digital_nomad" target="_blank" rel="noopener noreferrer">
-www.merriam-webster.com
-</a>
-</p>
-
-<p>
-5. World Health Organization (WHO). "Healthy Diet". Available at:
-<a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer">
-www.who.int
-</a>
-</p>
-
-<p>
-6. National Geographic. "Natural Disasters". Available at:
-<a href="https://www.nationalgeographic.com/environment/topic/natural-disasters-weather/" target="_blank" rel="noopener noreferrer">
-www.nationalgeographic.com
-</a>
-</p>
-
-</div>
-
+<section id="hazards" class="reveal">
+  <div class="topic">
+    <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Powerful ocean waves illustrating natural hazards" loading="lazy" decoding="async">
+    <div class="topic-content">
+      <span class="section-label">NATURAL HAZARDS</span>
+      <h2>Understanding Natural Disasters</h2>
+      <p>Natural hazards are natural processes or events that may cause harm to people, property, infrastructure, and ecosystems. Examples include earthquakes, floods, tropical cyclones, volcanic eruptions, and landslides.</p>
+      <p>A hazard does not always become a disaster. The impact depends partly on exposure, vulnerability, and the ability of a community to prepare for and respond to the event.</p>
+      <p>Preparedness, effective early-warning systems, land-use planning, and resilient infrastructure can reduce risks. Civil engineers contribute by designing and maintaining structures, roads, bridges, drainage systems, and other infrastructure to better withstand hazards.</p>
+      <p>Scientists and emergency services use monitoring, maps, and forecasting tools to understand hazards and support timely decisions. Risk reduction requires cooperation between communities, governments, and technical experts.</p>
+    </div>
+  </div>
 </section>
-    
-<!-- FOOTER -->
+
+<section id="references" class="reveal">
+  <div class="topic-content">
+    <span class="section-label">REFERENCES</span>
+    <h2>Sources &amp; References</h2>
+    <p>The following sources provide background information for the topics discussed in this portfolio. They are grouped by subject to make checking the information easier.</p>
+    <ol class="references-list">
+      <li><strong>Artificial Intelligence:</strong> IBM, “What Is Artificial Intelligence (AI)?” <a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener noreferrer">Read the article</a>.</li>
+      <li><strong>Digital Nomads:</strong> Merriam-Webster Dictionary, “Digital Nomad.” <a href="https://www.merriam-webster.com/dictionary/digital_nomad" target="_blank" rel="noopener noreferrer">Read the definition</a>.</li>
+      <li><strong>Dolphin Behavior:</strong> Scientific literature indexed by PubMed on mirror self-recognition in bottlenose dolphins. <a href="https://pubmed.ncbi.nlm.nih.gov/36125644/" target="_blank" rel="noopener noreferrer">View the research record</a>.</li>
+      <li><strong>Dolphins:</strong> National Geographic, “Dolphin Facts.” <a href="https://www.nationalgeographic.com/animals/mammals/facts/dolphins" target="_blank" rel="noopener noreferrer">Read the overview</a>.</li>
+      <li><strong>Healthy Diet:</strong> World Health Organization, “Healthy Diet.” <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer">Read the fact sheet</a>.</li>
+      <li><strong>Red and Processed Meat:</strong> World Health Organization, “Cancer: Carcinogenicity of the Consumption of Red Meat and Processed Meat.” <a href="https://www.who.int/news-room/questions-and-answers/item/cancer-carcinogenicity-of-the-consumption-of-red-meat-and-processed-meat" target="_blank" rel="noopener noreferrer">Read the explanation</a>.</li>
+      <li><strong>Natural Hazards:</strong> United Nations Office for Disaster Risk Reduction, “Terminology.” <a href="https://www.undrr.org/terminology" target="_blank" rel="noopener noreferrer">Explore disaster-risk terminology</a>.</li>
+      <li><strong>Disaster Risk Reduction:</strong> United Nations Office for Disaster Risk Reduction. <a href="https://www.undrr.org/" target="_blank" rel="noopener noreferrer">Visit UNDRR</a>.</li>
+    </ol>
+    <p class="reference-note">Note: Sources support the general background of each topic. For a formal academic submission, check the exact article details and add access dates or citation style if your instructor requires them.</p>
+  </div>
+</section>
+</main>
 
 <footer>
-
-<h4>© 2026 Mohammed Ali Hussain Ibrahim Al-Musabeh</h4>
-
-<p>
-Engineering Student Portfolio
-</p>
-
+  <h4>© 2026 Mohammed Ali Hussain Ibrahim Al-Musabeh</h4>
+  <p>Modern Topics Portfolio • Civil Engineering Student</p>
 </footer>
 
-<!-- DARK/LIGHT MODE -->
+<button id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
 <script>
+const body = document.body;
+const themeButton = document.getElementById('themeToggle');
+const menuButton = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+const progressBar = document.getElementById('progressBar');
+const backToTop = document.getElementById('backToTop');
 
-const btn = document.getElementById('themeToggle');
-
-btn.addEventListener('click', () => {
-
-document.body.classList.toggle('light-mode');
-
-if(document.body.classList.contains('light-mode')){
-
-btn.textContent = '🌙 Dark Mode';
-
-}else{
-
-btn.textContent = '☀️ Light Mode';
-
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  body.classList.toggle('light-mode', isLight);
+  themeButton.textContent = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+  themeButton.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', isLight ? '#f4f4f1' : '#121212');
 }
+const savedTheme = localStorage.getItem('portfolio-theme');
+applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 
+themeButton.addEventListener('click', () => {
+  const nextTheme = body.classList.contains('light-mode') ? 'dark' : 'light';
+  applyTheme(nextTheme);
+  localStorage.setItem('portfolio-theme', nextTheme);
 });
 
-</script>
+menuButton.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.textContent = isOpen ? '✕ Close' : '☰ Menu';
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.textContent = '☰ Menu';
+  });
+});
 
+function updateScrollUI() {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+  progressBar.style.width = `${progress}%`;
+  backToTop.classList.toggle('visible', window.scrollY > 500);
+}
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+window.addEventListener('resize', updateScrollUI);
+updateScrollUI();
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const revealItems = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach(item => observer.observe(item));
+} else {
+  revealItems.forEach(item => item.classList.add('is-visible'));
+}
+</script>
 </body>
 </html>
