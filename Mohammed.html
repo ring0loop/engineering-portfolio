@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mohammed Al-Musabeh | Engineering Student Portfolio</title>
+
+<style>
+
+:root{
+    --bg:#121212;
+    --card:#181818;
+    --text:#ffffff;
+    --accent:#FFD400;
+    --muted:#d9d9d9;
+}
+
+.light-mode{
+    --bg:#ffffff;
+    --card:#f5f5f5;
+    --text:#111111;
+    --accent:#FFD400;
+    --muted:#333333;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial, Helvetica, sans-serif;
+    line-height:1.8;
+    transition:0.4s;
+}
+
+header{
+    padding:70px 60px;
+    border-left:8px solid var(--accent);
+}
+
+header h1{
+    font-size:72px;
+    font-weight:900;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:3px;
+}
+
+header p{
+    color:var(--accent);
+    font-size:18px;
+    font-weight:bold;
+}
+
+nav{
+    background:var(--card);
+    border-top:3px solid var(--accent);
+    border-bottom:3px solid var(--accent);
+    padding:20px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+nav a{
+    color:var(--text);
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:var(--accent);
+}
+
+#themeToggle{
+    background:var(--accent);
+    color:black;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+section{
+    max-width:1200px;
+    margin:60px auto;
+    padding:40px;
+    background:var(--card);
+    border-left:6px solid var(--accent);
+    border-radius:12px;
+}
+
+.topic{
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+}
+
+.topic img{
+    width:420px;
+    height:520px;
+    object-fit:cover;
+    min-width:420px;
+    border:8px solid var(--accent);
+    padding:8px;
+    background:black;
+    transition:.4s;
+}
+
+.topic img:hover{
+    transform:scale(1.03);
+}
+
+.topic-content{
+    flex:1;
+}
+
+h2{
+    display:inline-block;
+    background:var(--accent);
+    color:black;
+    padding:4px 10px;
+    font-size:16px;
+    font-weight:900;
+    margin-bottom:15px;
+}
+
+h3{
+    font-size:64px;
+    line-height:.95;
+    margin-bottom:30px;
+    text-transform:uppercase;
+}
+
+p{
+    font-size:21px;
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:var(--card);
+    border-top:3px solid var(--accent);
+}
+
+@media(max-width:900px){
+
+header h1{
+    font-size:40px;
+}
+
+.topic{
+    flex-direction:column;
+}
+
+.topic img{
+    width:100%;
+    min-width:100%;
+    height:auto;
+}
+
+h3{
+    font-size:40px;
+}
+
+p{
+    font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Modern Topics Portfolio</h1>
+<p>ENGINEERING STUDENT • FUTURE • AI • INNOVATION</p>
+</header>
+
+<nav>
+<a href="#about">About Me</a>
+<a href="#technology">Technology</a>
+<a href="#nomad">Digital Nomad</a>
+<a href="#animals">Animal Behavior</a>
+<a href="#meat">Eat Less Meat</a>
+<a href="#hazards">Natural Hazards</a>
+
+<button id="themeToggle">☀️ Light Mode</button>
+</nav>
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="topic">
+
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
+alt="Engineering Student">
+
+<div class="topic-content">
+
+<h2>ABOUT MYSELF</h2>
+
+<h3>
+ENGINEERING<br>
+STUDENT
+</h3>
+
+<p>
+My name is Mohammed Ali Hussain Ibrahim Al-Musabeh. I am a university student pursuing a degree in engineering and constantly working to improve my knowledge and skills. I believe that education is an important step toward achieving success and personal growth.
+</p>
+
+<p>
+I chose engineering because it plays a major role in solving problems, developing technology, and improving people's lives. My goal is to become a successful engineer who contributes to innovative projects that benefit society and support future development.
+</p>
+
+<p>
+In my free time, I enjoy learning about technology, exploring new ideas, and playing video games. I strongly believe that determination, hard work, and continuous learning are the keys to achieving ambitions and overcoming challenges.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section id="technology">
+
+<div class="topic">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUl7kZJ9pBqRzJ6oXWeqGqVHL2MI9471Q71NfIyM-0-A&s=10"
+alt="Technology">
+
+<div class="topic-content">
+
+<h2>MODERN TECHNOLOGY</h2>
+
+<h3>
+FUTURE<br>
+AI &<br>
+INNOVATION
+</h3>
+
+<p>
+Modern technology has transformed the way people live, work, and communicate. From smartphones and cloud computing to artificial intelligence, technology has become an essential part of everyday life around the world.
+</p>
+
+<p>
+Technology helps individuals access information more quickly and allows businesses to improve efficiency and productivity. It also supports innovation in fields such as healthcare, education, transportation, and engineering.
+</p>
+
+<p>
+Despite challenges such as privacy concerns and digital dependence, technology continues to create opportunities for growth and development. When used responsibly, it can help build a smarter and more connected future.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DIGITAL NOMAD -->
+
+<section id="nomad">
+
+<div class="topic">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrJe3gPzYS-xjYzuH2TrrLZWC81Go7vjUtj0PEnPAZuA&s=10"
+alt="Digital Nomad">
+
+<div class="topic-content">
+
+<h2>DIGITAL NOMAD</h2>
+
+<h3>
+LIFESTYLE<br>
+AND<br>
+FREEDOM
+</h3>
+
+<p>
+The digital nomad lifestyle has become increasingly popular due to advances in communication technology and remote work opportunities. It allows professionals to work from different locations while staying connected online.
+</p>
+
+<p>
+Digital nomads enjoy flexibility and the chance to experience different cultures and environments. This lifestyle encourages adaptability, independence, and continuous learning through exposure to new experiences and perspectives.
+</p>
+
+<p>
+However, maintaining this lifestyle requires discipline, effective time management, and reliable internet access. It represents a modern way of balancing professional responsibilities with personal freedom and exploration.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DOLPHINS -->
+
+<section id="animals">
+
+<div class="topic">
+
+<img src="https://sm.pcmag.com/t/pcmag_mear/news/g/googles-ai/googles-ai-is-learning-to-talk-to-dolphins-for-interspecies_r3a4.1920.jpg"
+alt="Dolphin">
+
+<div class="topic-content">
+
+<h2>ANIMAL BEHAVIOR</h2>
+
+<h3>
+DOLPHINS SHARE<br>
+REMARKABLE<br>
+TRAITS WITH<br>
+HUMAN BEINGS
+</h3>
+
+<p>
+Dolphins are among the most intelligent animals in the world and display several characteristics that are similar to those of humans. They live in highly social groups and cooperate with one another when searching for food and protecting group members.
+</p>
+
+<p>
+Dolphins communicate using a variety of sounds, whistles, and body movements, allowing them to exchange information and maintain strong social bonds. Like humans, they demonstrate intelligence, learning abilities, and the capacity to build strong social relationships.
+</p>
+
+<p>
+However, dolphins and humans differ in many ways. Research has shown that dolphins can recognize themselves in mirrors, a trait associated with self-awareness. Unlike humans, dolphins live entirely in aquatic environments and communicate mainly through whistles and body movements rather than spoken and written language. While both species are intelligent, humans have developed advanced technology, science, and complex societies.
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- EAT LESS MEAT -->
+
+<section id="meat">
+
+<div class="topic">
+
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
+alt="Healthy Food">
+
+<div class="topic-content">
+
+<h2>NUTRITION</h2>
+
+<h3>
+IS IT BETTER<br>
+TO EAT LESS<br>
+MEAT?
+</h3>
+
+<p>
+Reducing meat consumption has become an important topic in discussions about health and sustainability. Many people choose to include more plant-based foods in their diets as part of a balanced lifestyle.
+</p>
+
+<p>
+Eating less meat may offer several benefits, including improved health and reduced environmental impact. Fruits, vegetables, grains, and legumes can provide many essential nutrients when combined appropriately.
+</p>
+
+<p>
+Although meat remains an important source of protein and minerals, moderation is often recommended. A balanced diet that includes a variety of nutritious foods can support long-term health and well-being.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NATURAL HAZARDS -->
+
+<section id="hazards">
+
+<div class="topic">
+
+<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"
+alt="Natural Hazards">
+
+<div class="topic-content">
+
+<h2>NATURAL HAZARDS</h2>
+
+<h3>
+UNDERSTANDING<br>
+NATURAL<br>
+DISASTERS
+</h3>
+
+<p>
+Natural hazards are environmental events that can cause damage to people, property, and ecosystems. Common examples include earthquakes, floods, hurricanes, volcanic eruptions, and landslides.
+</p>
+
+<p>
+These disasters can have significant social and economic impacts on communities. In many cases, preparedness and early warning systems help reduce the risks associated with natural hazards.
+</p>
+
+<p>
+Scientists use advanced technology to study natural events and improve prediction methods. Understanding natural hazards enables societies to protect lives, reduce damage, and respond more effectively during emergencies.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h4>© 2026 Mohammed Ali Hussain Ibrahim Al-Musabeh</h4>
+
+<p>
+Engineering Student Portfolio
+</p>
+
+</footer>
+
+<!-- DARK/LIGHT MODE -->
+
+<script>
+
+const btn = document.getElementById('themeToggle');
+
+btn.addEventListener('click', () => {
+
+document.body.classList.toggle('light-mode');
+
+if(document.body.classList.contains('light-mode')){
+
+btn.textContent = '🌙 Dark Mode';
+
+}else{
+
+btn.textContent = '☀️ Light Mode';
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
